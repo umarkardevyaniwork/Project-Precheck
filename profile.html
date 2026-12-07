@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProjectPrecheck · Profile</title>
+<link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a href="/dashboard" class="brand">
+    <span class="brand-mark">P</span>
+    <span>ProjectPrecheck<small>Readiness Analyzer</small></span>
+  </a>
+
+  <nav>
+    <a href="/dashboard#overview"><span>▤</span>Overview</a>
+    <a href="/dashboard#analyze"><span>✎</span>Analyze Project</a>
+    <a href="/dashboard#history"><span>◷</span>History</a>
+    <a href="/profile" class="active"><span>◍</span>Profile</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span class="avatar" id="sidebarAvatarInitial">U</span>
+    <div>
+      <strong id="sidebarName">Loading…</strong>
+      <small id="sidebarEmail"></small>
+    </div>
+  </div>
+  <form action="/logout" method="POST">
+    <button class="logout" type="submit">Logout<span>⏻</span></button>
+  </form>
+</aside>
+
+<main>
+  <header>
+    <div>
+      <p class="eyebrow">ACCOUNT</p>
+      <h1>Your <em>Profile</em></h1>
+      <p class="intro">Keep your details up to date.</p>
+    </div>
+  </header>
+
+  <section class="analyze-section">
+    <form id="profileForm" class="form-card" enctype="multipart/form-data">
+
+      <label class="wide upload" style="text-align:center">
+        <img id="avatarPreview" alt="Profile photo" style="width:96px;height:96px;border-radius:50%;object-fit:cover;background:#29324a;display:inline-block;margin-bottom:10px">
+        <input type="file" name="avatar" accept="image/png,image/jpeg,image/webp,image/gif">
+        <strong>Update profile photo</strong>
+        <small>PNG, JPG, WEBP, or GIF — up to 3MB</small>
+      </label>
+
+      <label>Full name
+        <input type="text" name="name" id="fieldName" required minlength="2">
+      </label>
+
+      <label>Email <span>cannot be changed</span>
+        <input type="email" id="fieldEmail" disabled>
+      </label>
+
+      <label>Mobile number
+        <input type="tel" name="phone" id="fieldPhone" placeholder="e.g. 98765 43210">
+      </label>
+
+      <label>Date of birth
+        <input type="date" name="dob" id="fieldDob">
+      </label>
+
+      <div class="form-footer">
+        <p id="profileMessage"></p>
+        <button type="submit" id="profileSubmit">Save profile<span>→</span></button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<script src="/profile.js"></script>
+</body>
+</html>

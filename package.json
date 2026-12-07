@@ -1,0 +1,35 @@
+{
+  "name": "projectprecheck",
+  "version": "2.1.0",
+  "description": "AI-assisted Project Readiness Analyzer for final year CSE projects",
+  "main": "server.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "seed": "node scripts/seedDemoUser.js",
+    "test": "echo \"No tests\""
+  },
+  "keywords": [
+    "Express",
+    "SQLite",
+    "ProjectPrecheck",
+    "FinalYearProject"
+  ],
+  "author": "Meet Gorkha",
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "dotenv": "^17.2.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "multer": "^2.1.1",
+    "pdfkit": "^0.17.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

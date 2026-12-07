@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProjectPrecheck · Dashboard</title>
+<link rel="stylesheet" href="/dashboard.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <a href="/dashboard" class="brand">
+    <span class="brand-mark">P</span>
+    <span>ProjectPrecheck<small>Readiness Analyzer</small></span>
+  </a>
+
+  <nav>
+    <a href="#overview" class="active"><span>▤</span>Overview</a>
+    <a href="#analyze"><span>✎</span>Analyze Project</a>
+    <a href="#history"><span>◷</span>History</a>
+    <a href="/profile"><span>◍</span>Profile</a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <span class="avatar" id="avatar">U</span>
+    <div>
+      <strong id="userName">Loading…</strong>
+      <small id="userEmail"></small>
+    </div>
+  </div>
+  <form action="/logout" method="POST">
+    <button class="logout" type="submit">Logout<span>⏻</span></button>
+  </form>
+</aside>
+
+<main>
+
+  <header>
+    <div>
+      <p class="eyebrow">FINAL YEAR PROJECT · CSE</p>
+      <h1>Project <em>Readiness</em> Dashboard</h1>
+      <p class="intro">Analyze your project brief, get a readiness score, and track it over time.</p>
+    </div>
+    <span class="live"><i></i>Live analysis</span>
+  </header>
+
+  <!-- SUMMARY -->
+  <section class="summary hidden" id="overview">
+    <div class="section-heading">
+      <h2 id="latestTitle">Latest report</h2>
+      <p id="reportDate"></p>
+    </div>
+
+    <div class="metric-grid">
+      <div class="metric score-card">
+        <span>OVERALL SCORE</span>
+        <strong id="scoreValue">0%</strong>
+        <small id="readinessLabel">—</small>
+        <div class="score-track"><i id="scoreTrack" style="width:0%"></i></div>
+      </div>
+      <div class="metric">
+        <span>TECHNOLOGIES</span>
+        <strong id="techCount">0</strong>
+        <small id="techSummary">—</small>
+      </div>
+      <div class="metric">
+        <span>OPEN RISKS</span>
+        <strong id="riskCount">0</strong>
+        <small id="riskSummary">—</small>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="panel">
+        <div class="panel-title"><h3>Readiness by dimension</h3></div>
+        <canvas id="dimensionsChart"></canvas>
+      </div>
+      <div class="panel">
+        <div class="panel-title"><h3>Technology mix</h3></div>
+        <div class="donut-wrap">
+          <canvas id="technologyChart"></canvas>
+          <div class="donut-centre">
+            <strong id="donutNumber">0</strong>
+            <span>TOOLS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="insights-grid">
+      <div class="panel list-panel">
+        <div class="panel-title"><h3>Recommendations</h3></div>
+        <ol id="recommendations"></ol>
+      </div>
+      <div class="panel list-panel">
+        <div class="panel-title"><h3>Risks & watchlist</h3></div>
+        <ul id="risks"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYZE FORM -->
+  <section class="analyze-section" id="analyze">
+    <div class="section-heading">
+      <h2>Analyze a project</h2>
+      <p>Fill in your project details for an instant readiness score.</p>
+    </div>
+
+    <form id="reportForm" class="form-card" enctype="multipart/form-data">
+      <label class="wide">Project name
+        <input type="text" name="projectName" placeholder="e.g. CareerFit Analyzer" required minlength="3">
+      </label>
+
+      <label class="wide">Description <span>problem, users, expected outcome — 20+ characters</span>
+        <textarea name="description" placeholder="Describe what your project does and why it matters..." required minlength="20"></textarea>
+      </label>
+
+      <label>Domain
+        <input type="text" name="domain" placeholder="e.g. AI/ML, Web Dev, IoT" required>
+      </label>
+
+      <label>Technologies <span>comma-separated</span>
+        <input type="text" name="technology" placeholder="e.g. React, Node.js, MySQL" required>
+      </label>
+
+      <label>Duration (months)
+        <input type="number" name="duration" min="0" placeholder="e.g. 6">
+      </label>
+
+      <label>Team size
+        <input type="number" name="teamSize" min="1" placeholder="e.g. 3">
+      </label>
+
+      <label class="wide upload">
+        <input type="file" name="projectFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip">
+        <span class="upload-icon">⇧</span>
+        <strong>Upload proposal / report / PPT</strong>
+        <small>PDF, Word, PowerPoint, or ZIP — up to 15MB</small>
+        <b id="fileName"></b>
+      </label>
+
+      <div class="form-footer">
+        <p id="formMessage"></p>
+        <button type="submit" id="submitButton">Analyze project<span>→</span></button>
+      </div>
+    </form>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="history-section" id="history">
+    <div class="section-heading">
+      <h2>Project history</h2>
+      <p>Every report you've generated, most recent first.</p>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </section>
+
+</main>
+
+<script src="/dashboard.js"></script>
+</body>
+</html>
