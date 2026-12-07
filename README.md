@@ -1,3 +1,30 @@
+
+# Project Precheck 🚀
+
+A project management platform designed to help students plan, evaluate, and manage their academic projects with faculty guidance.
+
+## ✨ Features
+- Student and Faculty Login
+- Project Submission
+- Project Feasibility Evaluation
+- Faculty Review and Suggestions
+- Project Management Dashboard
+- Project Progress Tracking
+
+## 🛠️ Technologies Used
+- HTML, CSS, JavaScript
+- Node.js
+- Express.js
+- Database: Refer to project configuration
+
+## 📌 My Contribution
+- Contributed to frontend development.
+- Worked on project documentation and research.
+- Collaborated on project planning and implementation.
+
+## 👩‍💻 Author
+Devyani Umarkar
+
 # ProjectPrecheck
 
 An AI-assisted **Project Readiness Analyzer** for final year CSE students. Submit
